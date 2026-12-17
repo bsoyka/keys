@@ -187,7 +187,7 @@ RETIRED OR REVOKED (history only; don't encrypt to or newly trust)
   Revoked 2025-07-19. Listed for completeness.
 
 [X.509] Earlier signing certificate (Aug–Nov 2026)
-  Subject:      CN=Benjamin Soyka
+  Subject:     Benjamin Soyka
   Serial:      EE36815AD966D5FE
   Valid:       2026-08-24 to 2036-08-21
   SHA-256:     05:6C:87:36:8D:AA:9A:FE:78:63:29:0C:0C:D2:4E:84:A4:62:13:83:D7:EA:31:5D:AF:00:95:52:95:E7:32:BA
@@ -209,9 +209,9 @@ LEGACY
   isn't maintained anymore. My accounts are now linked to my key on Keyoxide.
 -----BEGIN PGP SIGNATURE-----
 
-iJEEARYKADkWIQTHuCbThVWvo65/ohbyAej6LXITnwUCawXwdRsUgAAAAAAEAA5t
-YW51MiwyLjUrMS4xMiwwLDMACgkQ8gHo+i1yE59oIQEA0LQgPN9kyqy1CeJduy5E
-ICamcQhOV1kpyJ/HnM3l6YQBAILxC1lWvayFOA1e17Ixquh21W940fUnIk7tg4iy
-uWsF
-=Jhmp
+iJEEARYKADkWIQTHuCbThVWvo65/ohbyAej6LXITnwUCayNvhBsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwwLDMACgkQ8gHo+i1yE5/4fwD/eLqkYL6wbXkT6WFxi2oY
+pvJ7W2yuEuVhXC/X1yusO1kA/2XH2nQKzPCyCzUJsFdAUBrOnHqDjgsi/MM0MJxr
+L7MF
+=kjIW
 -----END PGP SIGNATURE-----

@@ -6,12 +6,18 @@
 <title>Notarized documents — Ben Soyka</title>
 <meta name="description" content="How to check a document notarized by Benjamin Michael Soyka, Minnesota notary public.">
 <link rel="canonical" href="https://keys.bensoyka.com/notary">
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-sans:400,500,600,700|jetbrains-mono:400">
+<link rel="icon" href="https://assets.bensoyka.com/logo/personal/tile-blue.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://assets.bensoyka.com/brand.css">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main class="grid">
+<header class="span-3">
+  <a class="logo" href="https://bensoyka.com"><picture>
+    <source srcset="https://assets.bensoyka.com/logo/personal/horizontal-on-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://assets.bensoyka.com/logo/personal/horizontal-on-light.svg" alt="Ben Soyka">
+  </picture></a>
+</header>
 
 <section class="card span-2 intro">
   <p class="eyebrow"><a href="/">Keys</a></p>
@@ -21,12 +27,12 @@
   certificate I use for nothing else. This page shows how to check one.</p>
 </section>
 
-<section class="card downloads">
+<section class="card cool downloads">
   <h2>Downloads</h2>
   <ul class="links">
-    <li><a href="/pki/notary-ca.crt">Notary certificate authority</a> <span>the one to trust</span></li>
-    <li><a href="/pki/certs/notary.crt">Notary certificate</a> <span>what I sign with</span></li>
-    <li><a href="/pki/notary-ca.crl">Revocation list</a> <span>certificates I've cancelled</span></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M13 17.5v4.5l2 -1.5l2 1.5v-4.5 M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73 M6 9l12 0 M6 12l3 0 M6 15l2 0"/></svg><div><a href="/pki/notary-ca.crt">Notary certificate authority</a> <span>the one to trust</span></div></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2"/></svg><div><a href="/pki/certs/notary.crt">Notary certificate</a> <span>what I sign with</span></div></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.876 12.881a3 3 0 0 0 4.243 4.243m.588 -3.42a3.012 3.012 0 0 0 -1.437 -1.423 M13 17.5v4.5l2 -1.5l2 1.5v-4.5 M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2m4 0h10a2 2 0 0 1 2 2v10 M6 9h3m4 0h5 M6 12h3 M6 15h2 M3 3l18 18"/></svg><div><a href="/pki/notary-ca.crl">Revocation list</a> <span>certificates I've cancelled</span></div></li>
   </ul>
 </section>
 
@@ -74,14 +80,14 @@
   <p class="fine">These also appear in <a href="/keys.txt">keys.txt</a>, the list signed with my PGP key.</p>
 </section>
 
-<section class="card">
+<section class="card warm">
   <h2>What my signature means</h2>
   <p>It shows that I performed the notarial act the certificate describes, and
   that the file hasn't changed since. It doesn't vouch for what the document says.</p>
   <p>Something look wrong? <a href="mailto:ben@bensoyka.com">Email me</a> before relying on it.</p>
 </section>
 
-<section class="card legal">
+<section class="card span-3 legal">
   <ul>
     <li>&copy; 2026 Ben Soyka</li>
     <li><a href="/">All my keys</a></li>

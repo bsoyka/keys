@@ -192,8 +192,8 @@ def load_cert(meta: dict) -> Cert:
     return Cert(
         meta,
         present=True,
-        subject=readable_dn(x("-subject", "-nameopt", "RFC2253").split("=", 1)[1]),
-        issuer=readable_dn(x("-issuer", "-nameopt", "RFC2253").split("=", 1)[1]),
+        subject=readable_dn(x("-subject", "-nameopt", "RFC2253").split("=", 1)[1].strip()),
+        issuer=readable_dn(x("-issuer", "-nameopt", "RFC2253").split("=", 1)[1].strip()),
         serial=x("-serial").split("=", 1)[1],
         not_before=iso(x("-startdate").split("=", 1)[1]),
         not_after=iso(x("-enddate").split("=", 1)[1]),
@@ -418,8 +418,33 @@ def keys_json(cfg, pgp: list[PgpKey], root: Cert, certs: list[Cert], ssh: str) -
 STATUS_LABEL = {"current": "In use", "revoked": "Retired", "retired": "Retired", "compromised": "Compromised"}
 
 
+# Tabler icons (MIT, https://tabler.io/icons), the same set bensoyka.com uses.
+ICONS = {
+    "key": "M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0 M15 9h.01",
+    "certificate": "M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M13 17.5v4.5l2 -1.5l2 1.5v-4.5 M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73 M6 9l12 0 M6 12l3 0 M6 15l2 0",
+    "terminal": "M8 9l3 3l-3 3 M13 15l3 0 M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12",
+    "list": "M3.5 5.5l1.5 1.5l2.5 -2.5 M3.5 11.5l1.5 1.5l2.5 -2.5 M3.5 17.5l1.5 1.5l2.5 -2.5 M11 6l9 0 M11 12l9 0 M11 18l9 0",
+    "signature": "M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2",
+    "revoked": "M12.876 12.881a3 3 0 0 0 4.243 4.243m.588 -3.42a3.012 3.012 0 0 0 -1.437 -1.423 M13 17.5v4.5l2 -1.5l2 1.5v-4.5 M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2m4 0h10a2 2 0 0 1 2 2v10 M6 9h3m4 0h5 M6 12h3 M6 15h2 M3 3l18 18",
+}
+
+
+def download(icon: str, url: str, title: str, note: str) -> str:
+    return (f'<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{ICONS[icon]}"/></svg>'
+            f'<div><a href="{html.escape(url)}">{title}</a> <span>{note}</span></div></li>')
+
+
+HEADER = """<header class="span-3">
+  <a class="logo" href="https://bensoyka.com"><picture>
+    <source srcset="https://assets.bensoyka.com/logo/personal/horizontal-on-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="https://assets.bensoyka.com/logo/personal/horizontal-on-light.svg" alt="Ben Soyka">
+  </picture></a>
+</header>
+"""
+
+
 def page(cfg, pgp: list[PgpKey], root: Cert, certs: list[Cert], ssh: str) -> str:
-    """The human page. Styling lives in public/style.css (matched to bensoyka.com),
+    """The human page. Styling comes from assets.bensoyka.com/brand.css and public/style.css,
     behaviour in public/verify.js; this only fills in the data."""
     e = html.escape
     o = cfg["owner"]
@@ -521,30 +546,29 @@ def page(cfg, pgp: list[PgpKey], root: Cert, certs: list[Cert], ssh: str) -> str
 <title>Keys — Ben Soyka</title>
 <meta name="description" content="Check that a signature, key or document really came from {e(o['name'])}.">
 <link rel="canonical" href="{e(o['site'])}/">
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-sans:400,500,600,700|jetbrains-mono:400">
+<link rel="icon" href="https://assets.bensoyka.com/logo/personal/tile-blue.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://assets.bensoyka.com/brand.css">
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/verify.js"></script>
 </head>
 <body>
 <div id="alert" class="alert" role="alert" hidden></div>
 <main class="grid">
-
+{HEADER}
 <section class="card span-2 intro">
-  <p class="eyebrow"><a href="https://bensoyka.com">Ben Soyka</a></p>
   <h1>Keys</h1>
   <p>These are the digital keys I use to sign and protect things. If you've got
   something that says it's from me, like a signed PDF, a signed email or a code
   commit, this page helps you check that it's genuine and hasn't been changed.</p>
 </section>
 
-<section class="card downloads">
+<section class="card cool downloads">
   <h2>Downloads</h2>
   <ul class="links">
-    <li><a href="/pgp.asc">PGP key</a> <span>for email and files</span></li>
-    <li><a href="/{e(root.meta['file'])}">Root certificate</a> <span>for PDFs</span></li>
-    <li><a href="/ssh.txt">SSH key</a> <span>for servers</span></li>
-    <li><a href="/keys.txt">keys.txt</a> <span>signed list of everything</span></li>
+    {download('key', '/pgp.asc', 'PGP key', "for email and files")}
+    {download('certificate', '/' + root.meta['file'], 'Root certificate', "for PDFs")}
+    {download('terminal', '/ssh.txt', 'SSH key', "for servers")}
+    {download('list', '/keys.txt', 'keys.txt', "signed list of everything")}
   </ul>
 </section>
 
@@ -563,7 +587,7 @@ def page(cfg, pgp: list[PgpKey], root: Cert, certs: list[Cert], ssh: str) -> str
       <input type="file" id="signed-file">
     </div>
     <div class="actions">
-      <button type="submit" class="btn">Check</button>
+      <button type="submit" class="btn primary">Check</button>
       <input type="file" id="file" accept=".asc,.sig,.gpg,.pgp,.crt,.cer,.pem,.der,.txt,.pub">
     </div>
     <div id="result" class="result" role="status" aria-live="polite" hidden></div>
@@ -612,7 +636,7 @@ def page(cfg, pgp: list[PgpKey], root: Cert, certs: list[Cert], ssh: str) -> str
   </details>
 </section>
 
-<section class="card span-2" id="trust">
+<section class="card span-3 warm" id="trust">
   <h2>How to trust this page</h2>
   <p>Everything here comes from <a href="/keys.txt">keys.txt</a>, which is signed
   with my main PGP key. A website can be tampered with, so for anything important,
@@ -624,7 +648,7 @@ def page(cfg, pgp: list[PgpKey], root: Cert, certs: list[Cert], ssh: str) -> str
   <a href="{e(keyoxide_url)}">Keyoxide</a>, which checks each link independently.</p>
 </section>
 
-<section class="card legal">
+<section class="card span-3 legal">
   <ul>
     <li>&copy; 2026 Ben Soyka</li>
     <li><a href="https://bensoyka.com">bensoyka.com</a></li>
@@ -660,13 +684,13 @@ def notary_page(cfg, certs: list[Cert]) -> str:
 <title>Notarized documents — Ben Soyka</title>
 <meta name="description" content="How to check a document notarized by {e(n['name'])}, Minnesota notary public.">
 <link rel="canonical" href="{e(o['site'])}/notary">
-<link rel="preconnect" href="https://fonts.bunny.net">
-<link rel="stylesheet" href="https://fonts.bunny.net/css?family=ibm-plex-sans:400,500,600,700|jetbrains-mono:400">
+<link rel="icon" href="https://assets.bensoyka.com/logo/personal/tile-blue.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://assets.bensoyka.com/brand.css">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main class="grid">
-
+{HEADER}
 <section class="card span-2 intro">
   <p class="eyebrow"><a href="/">Keys</a></p>
   <h1>Notarized documents</h1>
@@ -675,12 +699,12 @@ def notary_page(cfg, certs: list[Cert]) -> str:
   certificate I use for nothing else. This page shows how to check one.</p>
 </section>
 
-<section class="card downloads">
+<section class="card cool downloads">
   <h2>Downloads</h2>
   <ul class="links">
-    <li><a href="/{e(ca.meta['file'])}">Notary certificate authority</a> <span>the one to trust</span></li>
-    <li><a href="/{e(cert.meta['file'])}">Notary certificate</a> <span>what I sign with</span></li>
-    <li><a href="/{e(ca.meta['crl'])}">Revocation list</a> <span>certificates I've cancelled</span></li>
+    {download('certificate', '/' + ca.meta['file'], 'Notary certificate authority', "the one to trust")}
+    {download('signature', '/' + cert.meta['file'], 'Notary certificate', "what I sign with")}
+    {download('revoked', '/' + ca.meta['crl'], 'Revocation list', "certificates I've cancelled")}
   </ul>
 </section>
 
@@ -728,14 +752,14 @@ def notary_page(cfg, certs: list[Cert]) -> str:
   <p class="fine">These also appear in <a href="/keys.txt">keys.txt</a>, the list signed with my PGP key.</p>
 </section>
 
-<section class="card">
+<section class="card warm">
   <h2>What my signature means</h2>
   <p>It shows that I performed the notarial act the certificate describes, and
   that the file hasn't changed since. It doesn't vouch for what the document says.</p>
   <p>Something look wrong? <a href="mailto:{e(o['email'])}">Email me</a> before relying on it.</p>
 </section>
 
-<section class="card legal">
+<section class="card span-3 legal">
   <ul>
     <li>&copy; 2026 Ben Soyka</li>
     <li><a href="/">All my keys</a></li>
